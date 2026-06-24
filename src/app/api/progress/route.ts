@@ -1,31 +1,15 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { db } from "@/lib/db";
 
 export async function GET() {
-  try {
-    const session = await getServerSession(authOptions);
-    if (!session || !session.user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const userId = (session.user as any).id;
-    const progressLogs = await db.progressEntry.findMany({
-      where: { userId },
-      orderBy: { date: "asc" } // Order asc for timeline charts!
-    });
-
-    return NextResponse.json(progressLogs);
-  } catch (error) {
-    console.error("Progress GET error:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
-  }
+  // Database functionality removed - Prisma removed
+  return NextResponse.json({ error: "Database functionality unavailable" }, { status: 503 });
 }
 
 export async function POST(request: Request) {
-  try {
-    const session = await getServerSession(authOptions);
+  return NextResponse.json({ error: "Database functionality unavailable" }, { status: 503 });
+}
     if (!session || !session.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

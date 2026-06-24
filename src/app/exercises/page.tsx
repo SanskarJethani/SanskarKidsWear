@@ -1,4 +1,3 @@
-import { db } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Search, Dumbbell, User, Award, BookOpen, Check } from "lucide-react";
@@ -16,22 +15,8 @@ export default async function ExercisesPage({
   const muscle = params.muscle || "";
   const equipment = params.equipment || "";
 
-  // Build prisma query filters
-  const exercises = await db.exercise.findMany({
-    where: {
-      AND: [
-        muscle ? { muscleGroup: { equals: muscle } } : {},
-        equipment ? { equipment: { equals: equipment } } : {},
-        search ? {
-          OR: [
-            { name: { contains: search } },
-            { instructions: { contains: search } }
-          ]
-        } : {}
-      ]
-    },
-    orderBy: { name: "asc" }
-  });
+  // Database functionality removed - Prisma removed
+  const exercises: any[] = [];
 
   // Get filter lists dynamically or use defaults
   const muscleGroups = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Full Body"];

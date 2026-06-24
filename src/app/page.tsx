@@ -1,4 +1,3 @@
-import { db } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import FeaturesGrid from "@/components/FeaturesGrid";
@@ -7,19 +6,12 @@ import { Star, MapPin, Check, Sparkles } from "lucide-react";
 import Link from "next/link";
 import PricingSection from "@/components/PricingSection";
 
-export const revalidate = 0; // Disable server caching for fresh DB checks
+export const revalidate = 0;
 
 export default async function Home() {
-  // Fetch active plans and gym locations from the database
-  const plans = await db.plan.findMany({
-    where: { active: true },
-    orderBy: { price: "asc" }
-  });
-
-  const locations = await db.gymLocation.findMany({
-    where: { active: true },
-    take: 6
-  });
+  // Database functionality removed - Prisma removed
+  const plans: any[] = [];
+  const locations: any[] = [];
 
   const testimonials = [
     {

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { db } from "@/lib/db";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -12,14 +11,9 @@ const registerSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    
-    // Validate request body
-    const validatedData = registerSchema.parse(body);
-
-    // Check if email already exists
-    const existingUser = await db.user.findUnique({
+  // Database functionality removed - Prisma removed
+  return NextResponse.json({ error: "Database functionality unavailable" }, { status: 503 });
+}
       where: {
         email: validatedData.email,
       },

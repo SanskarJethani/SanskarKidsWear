@@ -1,4 +1,3 @@
-import { db } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Play, Flame, Clock, Award, Dumbbell } from "lucide-react";
@@ -7,9 +6,8 @@ import Link from "next/link";
 export const revalidate = 0;
 
 export default async function WorkoutsPage() {
-  const workoutPlans = await db.workoutPlan.findMany({
-    orderBy: { name: "asc" }
-  });
+  // Database functionality removed - Prisma removed
+  const workoutPlans: any[] = [];
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

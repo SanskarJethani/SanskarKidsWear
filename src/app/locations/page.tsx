@@ -1,4 +1,3 @@
-import { db } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Star, MapPin, Phone, Mail, Search, Clock } from "lucide-react";
@@ -14,17 +13,8 @@ export default async function LocationsPage({
   const params = await searchParams;
   const query = params.query || "";
 
-  // Query database with filter (case-insensitive contains where supported, SQLite contains is case-insensitive by default for ASCII)
-  const locations = await db.gymLocation.findMany({
-    where: {
-      active: true,
-      OR: [
-        { city: { contains: query } },
-        { state: { contains: query } },
-        { name: { contains: query } },
-      ],
-    },
-  });
+  // Database functionality removed - Prisma removed
+  const locations: any[] = [];
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

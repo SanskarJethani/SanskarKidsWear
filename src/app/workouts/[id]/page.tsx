@@ -1,4 +1,3 @@
-import { db } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
@@ -14,24 +13,9 @@ interface PageProps {
 export default async function WorkoutDetailPage({ params }: PageProps) {
   const { id } = await params;
 
-  // Fetch workout plan with related exercises via junction
-  const plan = await db.workoutPlan.findUnique({
-    where: { id },
-    include: {
-      exercises: {
-        include: {
-          exercise: true
-        }
-      }
-    }
-  });
-
-  if (!plan) {
-    notFound();
-  }
-
-  // Sort exercises by the 'order' field in code to ensure sequential listing
-  const sortedExercises = [...plan.exercises].sort((a, b) => a.order - b.order);
+  // Database functionality removed - Prisma removed
+  const plan = null;
+  notFound();
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

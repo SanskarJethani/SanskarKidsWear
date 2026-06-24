@@ -1,6 +1,5 @@
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { db } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Layers, CreditCard, Calendar, Star, AlertCircle } from "lucide-react";
@@ -16,18 +15,11 @@ export default async function MembershipDetailPage() {
 
   const userId = (session.user as any).id;
 
-  // Fetch membership
-  const membership = await db.membership.findFirst({
-    where: { userId },
-    include: { plan: true },
-    orderBy: { createdAt: "desc" }
-  });
+  // Database functionality removed - Prisma removed
+  const membership = null;
 
   // Fetch payment history
-  const payments = await db.payment.findMany({
-    where: { userId },
-    orderBy: { createdAt: "desc" }
-  });
+  const payments: any[] = [];
 
   const getTierClass = (tier: string) => {
     switch (tier.toUpperCase()) {

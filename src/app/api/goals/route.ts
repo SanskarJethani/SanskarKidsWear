@@ -1,32 +1,21 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { db } from "@/lib/db";
 
 export async function GET() {
-  try {
-    const session = await getServerSession(authOptions);
-    if (!session || !session.user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const userId = (session.user as any).id;
-    const goals = await db.fitnessGoal.findMany({
-      where: { userId },
-      orderBy: { createdAt: "desc" }
-    });
-
-    return NextResponse.json(goals);
-  } catch (error) {
-    console.error("Goals GET error:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
-  }
+  return NextResponse.json({ error: "Database functionality unavailable" }, { status: 503 });
 }
 
 export async function POST(request: Request) {
-  try {
-    const session = await getServerSession(authOptions);
-    if (!session || !session.user) {
+  return NextResponse.json({ error: "Database functionality unavailable" }, { status: 503 });
+}
+
+export async function PUT(request: Request) {
+  return NextResponse.json({ error: "Database functionality unavailable" }, { status: 503 });
+}
+
+export async function DELETE(request: Request) {
+  return NextResponse.json({ error: "Database functionality unavailable" }, { status: 503 });
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
